@@ -76,7 +76,6 @@
     { n: "Aurelien Lucchi", g: "Professor", e: "aurelien.lucchi@unibas.ch", w: ["Personal page", "https://alucchi.github.io/"] },
     { n: "Francesco Scala", g: "Postdocs", r: "Research Postdoctoral Fellow", e: "francesco.scala@unibas.ch", w: ["Personal page", "https://fran-scala.github.io/"] },
     { n: "Foivos Alimisis", g: "Postdocs", r: "Research Postdoctoral Fellow", e: "foivos.alimisis@unibas.ch", w: ["Personal page", "https://sites.google.com/view/foivos-alimisis"] },
-    { n: "Enea Monzio Compagnoni", g: "PhD students", e: "enea.monziocompagnoni@unibas.ch", w: ["Personal page", "https://eneamc.github.io/"] },
     { n: "Navish Kumar", g: "PhD students", e: "navish.kumar@unibas.ch", w: ["Personal page", "https://kumarnavish.github.io/"] },
     { n: "Jim Zhao", g: "PhD students", e: "jim.zhao@unibas.ch", w: ["Personal page", "https://jydzhao.github.io"] },
     { n: "Rustem Islamov", g: "PhD students", e: "rustem.islamov@unibas.ch", w: ["Personal page", "https://rustem-islamov.github.io/"] },
@@ -86,7 +85,8 @@
     { n: "Timur Kharisov", g: "PhD students", e: "timur.kharisov@unibas.ch", w: ["Google Scholar", "https://scholar.google.com/citations?user=qWasd7MAAAAJ&hl=en"] },
     { n: "Robin Faro", g: "PhD students", e: "robin.faro@unibas.ch", w: ["Google Scholar", "https://scholar.google.com/citations?user=ntjwuuMAAAAJ&hl=it"] },
     { n: "Antonio Lopardo", g: "PhD students", e: "antonio.lopardo@unibas.ch", w: ["Personal page", "https://antoniolopardo.github.io/"] },
-    { n: "Tin Sum Cheng", g: "Alumni", r: "Former member · Postdoc at University of Basel", w: ["Personal page", "https://tscheng516.github.io/personal_page/"] }
+    { n: "Tin Sum Cheng", g: "Alumni", r: "Former member · Postdoc at University of Basel", w: ["Personal page", "https://tscheng516.github.io/personal_page/"] },
+    { n: "Enea Monzio Compagnoni", g: "Alumni", r: "Former member · PhD student", w: ["Personal page", "https://eneamc.github.io/"] }
   ];
   const ROLE = { "Professor": "Professor", "Postdocs": "Postdoctoral fellow", "PhD students": "PhD student", "Alumni": "Alumni" };
   const AV = [["#0d5563", "#19a7c4"], ["#2563c9", "#2fb7b0"], ["#0e9a7f", "#2563c9"], ["#1f5fbf", "#0e9a7f"], ["#0d4f5c", "#3ddcb2"], ["#2fb7b0", "#1f5fbf"], ["#0e7f77", "#2563c9"]];
