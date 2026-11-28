@@ -52,9 +52,10 @@
   const NEWS = [
     { y: 2026, k: "Publications", c: "#2563c9", t: "Bench the Weights: can AI agents debug neural networks?", p: "Robin, Antonio and Aurelien, with Andrea Miele and Ilija Bogunovic of the Rhine AI Lab, released a benchmark that tests whether coding agents can find and undo hidden edits to the weights of 42 pretrained networks.", links: [L("Blog", "https://rhinelab.ai/blog/bench-the-weights/"), L("Leaderboard", "https://benchtheweights.com"), L("Code", "https://github.com/Rhine-AI-Lab/BenchTheWeights")] },
     { y: 2026, k: "People", c: "#0e9a7f", t: "Jan Schmelzer joined as a PhD student", links: [L("LinkedIn", "https://de.linkedin.com/in/jan-schmelzer-244831109")] },
+    { y: 2026, k: "People", c: "#0e9a7f", t: "Enea Monzio Compagnoni graduated from the group with distinction" },
     { y: 2026, k: "Publications", c: "#2563c9", t: "Loopholing paper selected for an oral at the BeNTo Workshop", p: "Loopholing All the Way: Language Modeling with pure Self-Conditioning, at NeurIPS 2026.", links: [L("arXiv", "https://arxiv.org/pdf/2610.30068"), L("Workshop", "https://bento-neurips.github.io/#home")] },
     { y: 2026, k: "Publications", c: "#2563c9", t: "Two NeurIPS 2026 papers accepted", items: ["Beyond a Single Explanation of the Adam-SGD Gap (Zhang, Islamov, Monzio Compagnoni, Pang, Lucchi, Orvieto)", "What's in a Smoothness Constant? Tighter Rates for Local SGD with Bounded Second-order Heterogeneity (Patel, Islamov, Stich, Lucchi, Wang)"] },
-    { y: 2026, k: "People", c: "#0e9a7f", t: "Tin Sum became the group's first PhD graduate", p: "Congratulations, Tin Sum!" },
+    { y: 2026, k: "People", c: "#0e9a7f", t: "Tin Sum became the group's first PhD graduate", p: "Congratulations, Tin Sum, and best wishes for their future career." },
     { y: 2026, k: "People", c: "#0e9a7f", t: "Antonio Lopardo joined as a PhD student", p: "Jointly supervised by Prof. Bogunovic." },
     { y: 2026, k: "Events", c: "#19a7c4", t: "The group co-organized the Swiss Optimization Symposium", p: "Held at Monte Verità.", links: [L("Program", "https://swiss-opt.github.io/program/")] },
     { y: 2026, k: "Events", c: "#19a7c4", t: "Enea, Foivos and Rustem attended ICML 2026 in Seoul", p: "They presented four group papers." },
