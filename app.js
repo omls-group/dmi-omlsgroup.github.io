@@ -98,6 +98,8 @@
   const AV = [["#0d5563", "#19a7c4"], ["#2563c9", "#2fb7b0"], ["#0e9a7f", "#2563c9"], ["#1f5fbf", "#0e9a7f"], ["#0d4f5c", "#3ddcb2"], ["#2fb7b0", "#1f5fbf"], ["#0e7f77", "#2563c9"]];
 
   const COURSES = [
+    ["Fall Semester 2026", "Foundations of Deep Learning", 301995],
+    ["Fall Semester 2026", "Mathematics of Data Science", 301338],
     ["Spring Semester 2026", "Continuous Optimization", 297697],
     ["Fall Semester 2025", "Foundations of Deep Learning", 293640],
     ["Spring Semester 2025", "Continuous Optimization", 291138],
