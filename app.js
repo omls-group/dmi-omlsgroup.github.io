@@ -278,10 +278,13 @@
         </div>
       </article>`;
     };
-    $("#team-grid").innerHTML = groups.slice(1).filter(g => state.team === "All" || state.team === g).map(g => {
-      const members = TEAM.map((m, i) => ({ m, i })).filter(({ m }) => m.g === g);
-      return members.length ? `<section class="team-sec" aria-label="${TITLES2[g]}"><h2>${TITLES2[g]} <span class="count">${members.length}</span></h2><div class="grid g3">${members.map(({ m, i }) => card(m, i)).join("")}</div></section>` : "";
-    }).join("");
+    const sel = state.team, cur = ["Professor", "Postdocs", "PhD students"];
+    const mem = gs => TEAM.map((m, i) => ({ m, i })).filter(({ m }) => gs.includes(m.g));
+    const sec = (title, list) => list.length ? `<section class="team-sec" aria-label="${title}"><h2>${title} <span class="count">${list.length}</span></h2><div class="grid g3">${list.map(({ m, i }) => card(m, i)).join("")}</div></section>` : "";
+    // One continuous 3-per-row grid for current members (professor, postdocs, then PhD students); alumni below
+    $("#team-grid").innerHTML = sel === "All"
+      ? sec("Current members", mem(cur)) + sec("Alumni", mem(["Alumni"]))
+      : sec(TITLES2[sel], mem([sel]));
   }
   function renderNews() {
     const years = ["All", "2026", "2025", "2024"];
