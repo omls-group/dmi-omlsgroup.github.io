@@ -86,7 +86,7 @@
     { n: "Timur Kharisov", g: "PhD students", e: "timur.kharisov@unibas.ch", w: ["Google Scholar", "https://scholar.google.com/citations?user=qWasd7MAAAAJ&hl=en"] },
     { n: "Robin Faro", g: "PhD students", e: "robin.faro@unibas.ch", w: ["Google Scholar", "https://scholar.google.com/citations?user=ntjwuuMAAAAJ&hl=it"] },
     { n: "Antonio Lopardo", g: "PhD students", e: "antonio.lopardo@unibas.ch", w: ["Personal page", "https://antoniolopardo.github.io/"] },
-    { n: "Jan Schmelzer", g: "PhD students", w: ["LinkedIn", "https://de.linkedin.com/in/jan-schmelzer-244831109"] },
+    { n: "Jan Schmelzer", g: "PhD students", e: "jan.schmelzer@unibas.ch", w: ["LinkedIn", "https://de.linkedin.com/in/jan-schmelzer-244831109"] },
     { n: "Tin Sum Cheng", g: "Alumni", r: "Former member · Postdoc at University of Basel", w: ["Personal page", "https://tscheng516.github.io/personal_page/"] },
     { n: "Enea Monzio Compagnoni", g: "Alumni", r: "Former member · PhD student · Intern at Google", w: ["Personal page", "https://eneamc.github.io/"] }
   ];
