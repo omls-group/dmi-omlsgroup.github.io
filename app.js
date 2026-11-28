@@ -86,7 +86,7 @@
     { n: "Robin Faro", g: "PhD students", e: "robin.faro@unibas.ch", w: ["Google Scholar", "https://scholar.google.com/citations?user=ntjwuuMAAAAJ&hl=it"] },
     { n: "Antonio Lopardo", g: "PhD students", e: "antonio.lopardo@unibas.ch", w: ["Personal page", "https://antoniolopardo.github.io/"] },
     { n: "Tin Sum Cheng", g: "Alumni", r: "Former member · Postdoc at University of Basel", w: ["Personal page", "https://tscheng516.github.io/personal_page/"] },
-    { n: "Enea Monzio Compagnoni", g: "Alumni", r: "Former member · PhD student", w: ["Personal page", "https://eneamc.github.io/"] }
+    { n: "Enea Monzio Compagnoni", g: "Alumni", r: "Former member · PhD student · Intern at Google", w: ["Personal page", "https://eneamc.github.io/"] }
   ];
   const ROLE = { "Professor": "Professor", "Postdocs": "Postdoctoral fellow", "PhD students": "PhD student", "Alumni": "Alumni" };
   const AV = [["#0d5563", "#19a7c4"], ["#2563c9", "#2fb7b0"], ["#0e9a7f", "#2563c9"], ["#1f5fbf", "#0e9a7f"], ["#0d4f5c", "#3ddcb2"], ["#2fb7b0", "#1f5fbf"], ["#0e7f77", "#2563c9"]];
