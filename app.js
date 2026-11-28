@@ -47,6 +47,7 @@
   /* ---------- News (source: group News page) ---------- */
   const L = (l, u) => ({ l, u });
   const NEWS = [
+    { y: 2026, k: "People", c: "#0e9a7f", t: "Enea Monzio Compagnoni graduated from the group with distinction" },
     { y: 2026, k: "People", c: "#0e9a7f", t: "Jan Schmelzer joined as a PhD student", links: [L("LinkedIn", "https://de.linkedin.com/in/jan-schmelzer-244831109")] },
     { y: 2026, k: "Papers", c: "#2563c9", t: "Loopholing paper selected for an oral at the BeNTo Workshop", p: "Loopholing All the Way: Language Modeling with pure Self-Conditioning, at NeurIPS 2026.", links: [L("arXiv", "https://arxiv.org/pdf/2610.30068"), L("Workshop", "https://bento-neurips.github.io/#home")] },
     { y: 2026, k: "Papers", c: "#2563c9", t: "Two NeurIPS 2026 papers accepted", items: ["Beyond a Single Explanation of the Adam-SGD Gap (Zhang, Islamov, Monzio Compagnoni, Pang, Lucchi, Orvieto)", "What's in a Smoothness Constant? Tighter Rates for Local SGD with Bounded Second-order Heterogeneity (Patel, Islamov, Stich, Lucchi, Wang)"] },
