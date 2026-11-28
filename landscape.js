@@ -8,6 +8,8 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // On narrow screens the landscape is only a pale, still background behind the title (see styles.css)
+  const still = matchMedia("(max-width: 979px)");
 
   /* ---------- the loss surface ----------
      The view always spans y in [-2.2, 2.2] and ends at x = 6 on the right;
@@ -138,6 +140,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (field) ctx.drawImage(field, 0, 0, W, H);
+    if (still.matches) return;   // background only: contours, no optimizers
     // global minimum marker
     const [mx, my] = toPx(gmin[0], gmin[1]);
     ctx.strokeStyle = colors.muted; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.5;
@@ -177,7 +180,7 @@
     }
     schedule();
   }
-  function schedule() { if (!raf && visible && !reduceMotion.matches && phase !== "done") { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function schedule() { if (!raf && visible && !reduceMotion.matches && !still.matches && phase !== "done") { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   /* ---------- setup, resize, theme ---------- */
   function resize() {
@@ -187,9 +190,10 @@
     X0 = X1 - (Y1 - Y0) * W / H;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     readColors(); buildField();
-    if (reduceMotion.matches) finishInstantly(); else draw(1);
+    if (reduceMotion.matches && !still.matches) finishInstantly(); else draw(1);
   }
   canvas.addEventListener("click", e => {
+    if (still.matches) return;
     const r = canvas.getBoundingClientRect();
     newRun(toWorld(e.clientX - r.left, e.clientY - r.top).map((v, k) => k ? clampY(v) : clampX(v)));
     if (reduceMotion.matches) finishInstantly(); else schedule();
@@ -199,6 +203,7 @@
   const retheme = () => { if (!W) return; readColors(); buildField(); draw(1); };
   new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", retheme);
+  still.addEventListener("change", () => { if (still.matches) { cancelAnimationFrame(raf); raf = 0; draw(1); } else { newRun(); resize(); schedule(); } });
   reduceMotion.addEventListener("change", () => { if (reduceMotion.matches) finishInstantly(); else { newRun(); schedule(); } });
 
   // fresh random start on every page load (sized to the banner first, so it lands in view)

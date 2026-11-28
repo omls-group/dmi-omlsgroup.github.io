@@ -179,7 +179,7 @@ def finish(dom, page, path, title, desc, data, member=None):
     for f in soup.select("iframe.map[data-src]"):
         f["src"] = f.attrs.pop("data-src")
     if page != "home":
-        for s in soup.select('script[src="landscape.js"]'):
+        for s in soup.select('script[src^="landscape.js"]'):
             s.decompose()
     head = soup.head
     for t in head.select('meta[name="robots"], meta[name="description"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"]'):

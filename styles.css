@@ -97,14 +97,13 @@ nav.links a[aria-current="page"]{color:var(--ink);font-weight:600}
 .legend{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
 .legend i{width:16px;height:3px;border-radius:2px;background:var(--c);margin-left:6px}
 .legend i:first-child{margin-left:0}
-/* Narrow screens: text first, then the map full width below it */
+/* Narrow screens: no separate map; the landscape becomes a pale, still background behind the title */
 @media(max-width:979px){
-  .hero-banner{display:flex;flex-direction:column;background:var(--bg)}
-  .hero-banner::before{display:none}
-  #landscape{position:relative;inset:auto;order:2;height:auto;aspect-ratio:16/10;border-top:1px solid var(--line);background:var(--surface)}
-  .hero{position:static;min-height:0;padding-top:40px;padding-bottom:28px}
+  .hero-banner::before{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+  #landscape{opacity:.5;pointer-events:none;cursor:default}
+  .hero{min-height:0;padding-top:44px;padding-bottom:48px}
   .hero-text{max-width:none}
-  .hero-legend{right:12px;left:12px;bottom:10px;justify-content:space-between;z-index:2}
+  .hero-legend{display:none}
 }
 .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--sky),var(--sea));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lede{margin-top:16px;max-width:62ch;font-size:1.15rem;color:var(--muted)}
