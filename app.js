@@ -45,6 +45,7 @@
   /* ---------- News (source: group News page) ---------- */
   const L = (l, u) => ({ l, u });
   const NEWS = [
+    { y: 2026, k: "People", c: "#0e9a7f", t: "Jan Schmelzer joined as a PhD student", links: [L("LinkedIn", "https://de.linkedin.com/in/jan-schmelzer-244831109")] },
     { y: 2026, k: "Papers", c: "#2563c9", t: "Two NeurIPS 2026 papers accepted", items: ["Beyond a Single Explanation of the Adam-SGD Gap (Zhang, Islamov, Monzio Compagnoni, Pang, Lucchi, Orvieto)", "What's in a Smoothness Constant? Tighter Rates for Local SGD with Bounded Second-order Heterogeneity (Patel, Islamov, Stich, Lucchi, Wang)"] },
     { y: 2026, k: "People", c: "#0e9a7f", t: "Tin Sum became the group's first PhD graduate", p: "We wish them well in their future career." },
     { y: 2026, k: "People", c: "#0e9a7f", t: "Antonio Lopardo joined as a PhD student", p: "Jointly supervised by Prof. Bogunovic." },
@@ -85,6 +86,7 @@
     { n: "Timur Kharisov", g: "PhD students", e: "timur.kharisov@unibas.ch", w: ["Google Scholar", "https://scholar.google.com/citations?user=qWasd7MAAAAJ&hl=en"] },
     { n: "Robin Faro", g: "PhD students", e: "robin.faro@unibas.ch", w: ["Google Scholar", "https://scholar.google.com/citations?user=ntjwuuMAAAAJ&hl=it"] },
     { n: "Antonio Lopardo", g: "PhD students", e: "antonio.lopardo@unibas.ch", w: ["Personal page", "https://antoniolopardo.github.io/"] },
+    { n: "Jan Schmelzer", g: "PhD students", w: ["LinkedIn", "https://de.linkedin.com/in/jan-schmelzer-244831109"] },
     { n: "Tin Sum Cheng", g: "Alumni", r: "Former member · Postdoc at University of Basel", w: ["Personal page", "https://tscheng516.github.io/personal_page/"] },
     { n: "Enea Monzio Compagnoni", g: "Alumni", r: "Former member · PhD student · Intern at Google", w: ["Personal page", "https://eneamc.github.io/"] }
   ];
