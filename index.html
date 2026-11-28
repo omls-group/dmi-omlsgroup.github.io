@@ -38,7 +38,7 @@
   <div class="wrap">
     <div class="hero">
       <span class="eyebrow mono">Department of Mathematics and Computer Science · University of Basel</span>
-      <h1>Optimization for <em>machines that learn</em>.</h1>
+      <h1>Optimization for <em>Machine Learning Systems</em> group</h1>
       <p class="lede">Our core research lies at the intersection between optimization and machine learning. We use optimization to understand deep learning models, and we design and analyze new methods for machine learning applications.</p>
       <div class="cta"><a class="btn" href="#publications">Read our papers</a><a class="btn ghost" href="#openings">Join the group</a></div>
     </div>
@@ -92,10 +92,14 @@
   </div>
 </section>
 
+<section class="page" id="page-member" hidden>
+  <div class="wrap" id="member-body"></div>
+</section>
+
 <section class="page" id="page-teaching" hidden>
   <div class="wrap">
     <div class="page-head"><span class="eyebrow mono">Teaching</span><h1>Courses</h1><p>Courses taught at the University of Basel. Each card links to the course directory.</p></div>
-    <div class="grid g3" id="course-grid"></div>
+    <div id="course-grid"></div>
   </div>
 </section>
 
@@ -104,8 +108,8 @@
     <div class="page-head"><span class="eyebrow mono">For Students</span><h1>Projects and theses</h1><p>The group is open to any research collaborations.</p></div>
     <div class="box" style="margin-bottom:28px">
       <h3>Master's thesis in the group</h3>
-      <p>Send an email to <a href="mailto:aurelien.lucchi@unibas.ch">aurelien.lucchi@unibas.ch</a> with:</p>
-      <ol><li>Short research interests</li><li>Transcript of records</li><li>CV</li></ol>
+      <p>Send us your short research interests, your transcript of records and your CV.</p>
+      <div class="cta" data-apply="thesis"></div>
     </div>
     <h2 style="margin-bottom:16px">Research projects</h2>
     <div class="grid g2" id="project-grid"></div>
@@ -121,24 +125,32 @@
       <div class="box"><span class="mono">Requirements</span><h3>Who we are looking for</h3>
         <ul><li><b>PhD applicants:</b> a Master's degree in mathematics, theoretical physics, or computer science with a strong theoretical focus.</li><li><b>Postdoc applicants:</b> a PhD in these or related fields.</li></ul></div>
       <div class="box"><span class="mono">How to apply</span><h3>Send one PDF</h3>
-        <p>Email <a href="mailto:aurelien.lucchi@unibas.ch">aurelien.lucchi@unibas.ch</a> with a single PDF containing:</p>
-        <ol><li>A short motivation statement (maximum 150 words) on your interest and why your background fits</li><li>A CV, including a publication list if applicable</li><li>Scanned transcripts of your bachelor's and master's degrees</li><li>Contact information for peers who can recommend you (no direct recommendation letters)</li><li>Your latest thesis and/or one of your publications, if applicable</li></ol></div>
+        <p>Send us a single PDF containing:</p>
+        <ol><li>A short motivation statement (maximum 150 words) on your interest and why your background fits</li><li>A CV, including a publication list if applicable</li><li>Scanned transcripts of your bachelor's and master's degrees</li><li>Contact information for peers who can recommend you (no direct recommendation letters)</li><li>Your latest thesis and/or one of your publications, if applicable</li></ol><div class="cta" data-apply="phd"></div></div>
     </div>
   </div>
 </section>
 
 <section class="page" id="page-contact" hidden>
   <div class="wrap">
-    <div class="page-head"><span class="eyebrow mono">Contact</span><h1>Find us in Basel</h1></div>
+    <div class="page-head"><span class="eyebrow mono">Contact</span><h1>Get in touch</h1><p>One form for Master's theses, PhD and postdoc applications, and collaborations.</p></div>
     <div class="grid g2">
+      <form class="box" id="inquiry" novalidate>
+        <h3>Write to the group</h3>
+        <div class="field"><label for="i-type">What is this about?</label><select id="i-type"></select></div>
+        <p class="note" id="i-tip"></p>
+        <div class="field"><label for="i-name">Your name</label><input id="i-name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="i-mail">Your email</label><input id="i-mail" type="email" autocomplete="email"></div>
+        <div class="field"><label for="i-aff">University or company</label><input id="i-aff" type="text"></div>
+        <div class="field"><label for="i-msg">Message</label><textarea id="i-msg" rows="5" placeholder="A few lines about you and your research interests"></textarea></div>
+        <div class="cta"><a class="btn" id="i-open" href="mailto:aurelien.lucchi@unibas.ch">Email Aurelien Lucchi</a><button class="btn ghost" id="i-copy" type="button">Copy message</button></div>
+        <p class="note" id="i-status" role="status">The button opens your email app with this message filled in. Attach the files listed above before sending.</p>
+      </form>
       <div class="box">
         <h3>OMLS Group</h3>
         <p>Department of Mathematics and Computer Science<br>University of Basel<br>Spiegelgasse 1<br>4051 Basel, Switzerland</p>
-        <div class="cta"><a class="btn" href="https://www.openstreetmap.org/?mlat=47.560244&amp;mlon=7.587149#map=17/47.560244/7.587149" target="_blank" rel="noopener">Open map ↗</a>
-        <a class="btn ghost" href="mailto:aurelien.lucchi@unibas.ch">Email Aurelien Lucchi</a></div>
-      </div>
-      <div class="box">
-        <h3>Getting here</h3>
+        <div class="cta"><a class="btn" href="https://www.openstreetmap.org/?mlat=47.560244&amp;mlon=7.587149#map=17/47.560244/7.587149" target="_blank" rel="noopener">Open map ↗</a></div>
+        <h3 style="margin-top:14px">Getting here</h3>
         <ul>
           <li><b>From EuroAirport:</b> bus 50 to Bahnhof SBB, then tram 8 or 11 to Schifflände (about 26 minutes). Or bus 50 to Kannenfeldplatz, then bus 38 or 36 to Schifflände (about 20 minutes).</li>
           <li><b>From Bahnhof SBB:</b> tram 8 or 11 to Schifflände (about 9 minutes).</li>

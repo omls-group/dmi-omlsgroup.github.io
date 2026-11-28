@@ -7,6 +7,7 @@
   /* ---------- Publications (source: group Publications page) ---------- */
   const PUBS = [
     // 2026
+    { y: 2026, v: "NeurIPS 2026 BeNTo Workshop", oral: true, t: "Loopholing All the Way: Language Modeling with pure Self-Conditioning", a: "Author list to be added", k: [AX("https://arxiv.org/pdf/2610.30068"), { l: "Workshop", u: "https://bento-neurips.github.io/#home" }] },
     { y: 2026, v: "NeurIPS 2026", t: "What's in a Smoothness Constant? Tighter Rates for Local SGD with Bounded Second-order Heterogeneity", a: "Kumar Kshitij Patel*, Rustem Islamov*, Sebastian Stich, Aurelien Lucchi, Lingxiao Wang", k: [AX("https://arxiv.org/pdf/2607.14731"), OR("u0RipLyQNB")] },
     { y: 2026, v: "NeurIPS 2026", t: "Beyond a Single Explanation of the Adam-SGD Gap", a: "Chenxiang Zhang*, Rustem Islamov*, Enea Monzio Compagnoni, Jun Pang, Aurelien Lucchi, Antonio Orvieto", k: [AX("https://arxiv.org/pdf/2606.14259"), OR("gs38iA3FeE")] },
     { y: 2026, v: "ICML 2026", t: "On the Interaction of Batch Noise, Adaptivity, and Compression, under (L_0, L_1)-Smoothness: An SDE Approach", a: "Enea Monzio Compagnoni, Rustem Islamov, Frank Norbert Proske, Eduard Gorbunov, Aurelien Lucchi, Antonio Orvieto", k: [AX("https://arxiv.org/pdf/2506.00181"), OR("Pmsc4yytlf")] },
@@ -46,6 +47,7 @@
   const L = (l, u) => ({ l, u });
   const NEWS = [
     { y: 2026, k: "People", c: "#0e9a7f", t: "Jan Schmelzer joined as a PhD student", links: [L("LinkedIn", "https://de.linkedin.com/in/jan-schmelzer-244831109")] },
+    { y: 2026, k: "Papers", c: "#2563c9", t: "Loopholing paper selected for an oral at the BeNTo Workshop", p: "Loopholing All the Way: Language Modeling with pure Self-Conditioning, at NeurIPS 2026.", links: [L("arXiv", "https://arxiv.org/pdf/2610.30068"), L("Workshop", "https://bento-neurips.github.io/#home")] },
     { y: 2026, k: "Papers", c: "#2563c9", t: "Two NeurIPS 2026 papers accepted", items: ["Beyond a Single Explanation of the Adam-SGD Gap (Zhang, Islamov, Monzio Compagnoni, Pang, Lucchi, Orvieto)", "What's in a Smoothness Constant? Tighter Rates for Local SGD with Bounded Second-order Heterogeneity (Patel, Islamov, Stich, Lucchi, Wang)"] },
     { y: 2026, k: "People", c: "#0e9a7f", t: "Tin Sum became the group's first PhD graduate", p: "We wish them well in their future career." },
     { y: 2026, k: "People", c: "#0e9a7f", t: "Antonio Lopardo joined as a PhD student", p: "Jointly supervised by Prof. Bogunovic." },
@@ -122,12 +124,13 @@
   ];
 
   const RESEARCH = [
-    { c: ["#2563c9", "#19a7c4"], t: "Stochastic optimization and machine learning", s: "Better stochastic gradient methods: adaptive step sizes, momentum, second-order information and variance reduction, plus the role of SGD noise in generalization." },
-    { c: ["#19a7c4", "#0e9a7f"], t: "Deep learning theory", s: "Why normalization helps, how rank collapse at initialization affects Transformers, and why adaptive methods such as Adam work better for them." },
+    { c: ["#2563c9", "#19a7c4"], t: "Stochastic optimization and machine learning", s: "Better stochastic gradient methods: adaptive step sizes, momentum, second-order information and variance reduction, plus the role of SGD noise in generalization.", reading: [{ l: "Lucchi et al., 2022", u: "https://proceedings.neurips.cc/paper_files/paper/2022/file/5bed8703db85ab27dc32f6a42f8fbdb6-Paper-Conference.pdf" }, { l: "Orvieto et al., 2022", u: "https://proceedings.mlr.press/v162/orvieto22a/orvieto22a.pdf" }] },
+    { c: ["#19a7c4", "#0e9a7f"], t: "Deep learning theory", s: "Why normalization helps, how rank collapse at initialization affects Transformers, and why adaptive methods such as Adam work better for them.", reading: [{ l: "Kohler et al.", u: "https://proceedings.mlr.press/v89/kohler19a/kohler19a.pdf" }, { l: "Daneshmand et al., 2020", u: "https://proceedings.neurips.cc/paper/2020/file/d5ade38a2c9f6f073d69e1bc6b6e64c1-Paper.pdf" }, { l: "Noci et al., 2022", u: "https://arxiv.org/abs/2206.03126" }] },
     { c: ["#0e9a7f", "#7cc94a"], t: "Quantum machine learning", s: "A project with IBM on trainability and exploration of quantum models, led by our postdoctoral fellows." }
   ];
 
   /* ---------- helpers ---------- */
+  const slug = n => n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const state = { team: "All", news: "All", year: "All", q: "" };
   const linksHTML = k => k && k.length ? `<div class="links-row">${k.map(x => `<a href="${x.u}" target="_blank" rel="noopener">${x.l} ↗</a>`).join("")}</div>` : "";
   const pubHTML = p => `<article class="pub"><div class="venue">${p.v ? `<b>${p.v}</b>` : `<b>Preprint</b>`}${p.oral ? '<em class="oral" style="font-style:normal">ORAL</em>' : ""}</div><div><h3>${p.t}</h3><p class="authors">${p.a}</p>${linksHTML(p.k)}</div></article>`;
@@ -136,7 +139,7 @@
 
   /* ---------- renderers ---------- */
   function renderHome() {
-    $("#home-research").innerHTML = RESEARCH.map(r => `<article class="rcard" style="--c1:${r.c[0]};--c2:${r.c[1]}"><span class="mono">Theme</span><h3>${r.t}</h3><p>${r.s}</p></article>`).join("");
+    $("#home-research").innerHTML = RESEARCH.map(r => `<article class="rcard" style="--c1:${r.c[0]};--c2:${r.c[1]}"><span class="mono">Theme</span><h3>${r.t}</h3><p>${r.s}</p>${r.reading ? `<span class="mono" style="margin-top:6px">Related reading</span>${linksHTML(r.reading)}` : ""}</article>`).join("");
     $("#home-pubs").innerHTML = PUBS.slice(0, 4).map(pubHTML).join("");
     $("#home-news").innerHTML = NEWS.slice(0, 4).map(newsHTML).join("");
   }
@@ -147,7 +150,7 @@
     const card = (m, i) => {
       const ini = m.n.split(" ").map(s => s[0]).slice(0, 2).join("");
       const a = AV[i % AV.length];
-      return `<article class="tcard" style="--a1:${a[0]};--a2:${a[1]}"><div class="who"><div class="avatar" aria-hidden="true">${ini}</div><div><h3>${m.n}</h3><div class="role">${m.r || ROLE[m.g]}</div></div></div>${m.e ? `<a class="mail" href="mailto:${m.e}">${m.e}</a>` : ""}<div class="links-row"><a href="${m.w[1]}" target="_blank" rel="noopener">${m.w[0]} ↗</a></div></article>`;
+      return `<article class="tcard" style="--a1:${a[0]};--a2:${a[1]}"><div class="who"><div class="avatar" aria-hidden="true">${ini}</div><div><h3><a class="plain" href="#member-${slug(m.n)}">${m.n}</a></h3><div class="role">${m.r || ROLE[m.g]}</div></div></div>${m.e ? `<a class="mail" href="mailto:${m.e}">${m.e}</a>` : ""}<div class="links-row"><a href="#member-${slug(m.n)}">Profile →</a><a href="${m.w[1]}" target="_blank" rel="noopener">${m.w[0]} ↗</a></div></article>`;
     };
     $("#team-grid").innerHTML = groups.slice(1).filter(g => state.team === "All" || state.team === g).map(g => {
       const members = TEAM.map((m, i) => ({ m, i })).filter(({ m }) => m.g === g);
@@ -175,7 +178,9 @@
     $("#pub-list").innerHTML = html || '<div class="empty">No papers match. Clear the filter or change the search.</div>';
   }
   function renderStatic() {
-    $("#course-grid").innerHTML = COURSES.map(c => `<a class="course" href="https://vorlesungsverzeichnis.unibas.ch/en/course-directory?id=${c[2]}" target="_blank" rel="noopener"><span class="mono">${c[0]}</span><h3>${c[1]}</h3><span class="go">Course directory ↗</span></a>`).join("");
+    const byYear = {};
+    COURSES.forEach(c => { const y = c[0].match(/\d{4}/)[0]; (byYear[y] = byYear[y] || []).push(c); });
+    $("#course-grid").innerHTML = Object.keys(byYear).sort().reverse().map(y => `<section class="team-sec" aria-label="${y}"><h2>${y} <span class="count">${byYear[y].length}</span></h2><div class="grid g3">${byYear[y].map(c => `<a class="course" href="https://vorlesungsverzeichnis.unibas.ch/en/course-directory?id=${c[2]}" target="_blank" rel="noopener"><span class="mono">${c[0]}</span><h3>${c[1]}</h3><span class="go">Course directory ↗</span></a>`).join("")}</div></section>`).join("");
     $("#project-grid").innerHTML = PROJECTS.map(p => `<article class="rcard" style="--c1:${p.c[0]};--c2:${p.c[1]}"><span class="mono">Area</span><h3>${p.area}</h3><ul class="proj">${p.list.map(x => `<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a></li>`).join("")}</ul></article>`).join("");
   }
 
@@ -196,22 +201,82 @@
   };
   try { const s = localStorage.getItem("omls-theme"); if (s) document.documentElement.dataset.theme = s; } catch (_) {}
 
+  /* ---------- profiles ---------- */
+  function renderMember(sl) {
+    const m = TEAM.find(x => slug(x.n) === sl), body = $("#member-body");
+    if (!m) { body.innerHTML = '<div class="empty">Person not found. <a href="#team">Back to the team</a></div>'; return; }
+    const i = TEAM.indexOf(m), av = AV[i % AV.length], first = m.n.split(" ")[0];
+    const ini = m.n.split(" ").map(s => s[0]).slice(0, 2).join("");
+    const papers = PUBS.filter(p => p.a.replace(/\*/g, "").includes(m.n));
+    const news = NEWS.filter(n => n.t.includes(m.n) || n.t.includes(first));
+    body.innerHTML = `<p><a href="#team">← Team</a></p>
+      <div class="member-head" style="--a1:${av[0]};--a2:${av[1]}"><div class="avatar big" aria-hidden="true">${ini}</div><div><span class="eyebrow mono">${m.r || ROLE[m.g]}</span><h1>${m.n}</h1>${m.e ? `<p><a href="mailto:${m.e}">${m.e}</a></p>` : ""}<div class="links-row" style="margin-top:10px"><a href="${m.w[1]}" target="_blank" rel="noopener">${m.w[0]} ↗</a></div></div></div>
+      ${m.interests && m.interests.length ? `<div class="section"><h2>Research interests</h2><div class="chips" style="margin-top:12px">${m.interests.map(x => `<span class="chip">${x}</span>`).join("")}</div></div>` : ""}
+      <div class="section"><h2>Papers with the group <span class="count">${papers.length}</span></h2><div style="margin-top:14px">${papers.length ? papers.map(pubHTML).join("") : '<div class="empty">No papers by this person are listed on the Publications page yet.</div>'}</div></div>
+      ${news.length ? `<div class="section"><h2>In the news</h2><div class="grid g2" style="margin-top:14px">${news.map(newsHTML).join("")}</div></div>` : ""}`;
+  }
+
+  /* ---------- contact form and email buttons ---------- */
+  const MAIL = "aurelien.lucchi@unibas.ch";
+  const FORM_URL = ""; // paste a Google Form link here to add an "Open the form" button
+  const INQ = {
+    thesis: { label: "Master's thesis", tip: "Attach your short research interests, your transcript of records and your CV.", attach: "Attached: research interests, transcript of records, CV." },
+    phd: { label: "PhD position", tip: "Attach one PDF with: a motivation statement (max 150 words), your CV with publication list, scanned bachelor's and master's transcripts, contact information for peers who can recommend you, and your latest thesis or a publication.", attach: "Attached: one PDF with motivation statement, CV, transcripts, recommenders' contacts, thesis or publication." },
+    postdoc: { label: "Postdoc position", tip: "Attach one PDF with: a motivation statement (max 150 words), your CV with publication list, contact information for peers who can recommend you, and a publication.", attach: "Attached: one PDF with motivation statement, CV, recommenders' contacts, publication." },
+    collab: { label: "Research collaboration", tip: "Tell us what you work on and what you would like to do together.", attach: "" },
+    other: { label: "Other", tip: "", attach: "" }
+  };
+  let pendingType = null;
+  document.addEventListener("click", e => { const t = e.target.closest("[data-type]"); if (t) pendingType = t.dataset.type; });
+  function applyButtons() {
+    $$("[data-apply]").forEach(el => { el.innerHTML = `<a class="btn" href="mailto:${MAIL}">Email Aurelien Lucchi</a><a class="btn ghost" href="#contact" data-type="${el.dataset.apply}">Use the contact form</a>${FORM_URL ? `<a class="btn ghost" href="${FORM_URL}" target="_blank" rel="noopener">Open the form ↗</a>` : ""}`; });
+  }
+  function inqText() {
+    const t = INQ[$("#i-type").value] || INQ.other, name = $("#i-name").value.trim(), mail = $("#i-mail").value.trim(), aff = $("#i-aff").value.trim(), msg = $("#i-msg").value.trim();
+    const subject = `[OMLS] ${t.label}${name ? " - " + name : ""}`;
+    const body = `Dear Professor Lucchi,\n\n${msg || "(your message)"}\n\n${t.attach ? t.attach + "\n\n" : ""}Best regards,\n${[name, aff, mail].filter(Boolean).join("\n")}`;
+    return { subject, body };
+  }
+  function updInq() {
+    const t = INQ[$("#i-type").value] || INQ.other, x = inqText();
+    $("#i-tip").textContent = t.tip;
+    $("#i-open").href = `mailto:${MAIL}?subject=${encodeURIComponent(x.subject)}&body=${encodeURIComponent(x.body)}`;
+  }
+  function initInquiry() {
+    const sel = $("#i-type");
+    if (!sel.options.length) sel.innerHTML = Object.entries(INQ).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
+    if (pendingType && INQ[pendingType]) sel.value = pendingType;
+    pendingType = null; updInq();
+  }
+  $("#inquiry").addEventListener("input", updInq);
+  $("#inquiry").addEventListener("change", updInq);
+  $("#inquiry").addEventListener("submit", e => e.preventDefault());
+  $("#i-copy").onclick = async () => {
+    const x = inqText(), st = $("#i-status");
+    try { await navigator.clipboard.writeText(`To: ${MAIL}\nSubject: ${x.subject}\n\n${x.body}`); st.textContent = "Message copied. Paste it into an email."; } catch (_) { st.textContent = "Copy failed. Use the Email button instead."; }
+  };
+
   /* ---------- router ---------- */
   const PAGES = ["home", "team", "news", "publications", "teaching", "students", "openings", "contact"];
   const TITLES = { students: "For Students" };
   let first = true;
   function route() {
     let h = location.hash.slice(1);
-    if (!PAGES.includes(h)) h = "home";
-    PAGES.forEach(p => { $("#page-" + p).hidden = p !== h; });
-    $$("#nav a").forEach(a => a.dataset.p === h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-    document.title = h === "home" ? "OMLS Group" : "OMLS Group · " + (TITLES[h] || h[0].toUpperCase() + h.slice(1));
-    const cur = $("#nav a[aria-current]");
-    if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
+    const member = h.startsWith("member-") ? h.slice(7) : null;
+    if (!member && !PAGES.includes(h)) h = "home";
+    const cur = member ? "member" : h;
+    PAGES.concat("member").forEach(p => { $("#page-" + p).hidden = p !== cur; });
+    $$("#nav a").forEach(a => (a.dataset.p === (member ? "team" : h)) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (member) renderMember(member);
+    if (cur === "contact") initInquiry();
+    const person = member ? TEAM.find(x => slug(x.n) === member) : null;
+    document.title = member ? "OMLS Group · " + (person ? person.n : "Team") : h === "home" ? "OMLS Group" : "OMLS Group · " + (TITLES[h] || h[0].toUpperCase() + h.slice(1));
+    const cu = $("#nav a[aria-current]");
+    if (cu) cu.scrollIntoView({ inline: "center", block: "nearest" });
     if (!first) window.scrollTo(0, 0);
     first = false;
   }
   window.addEventListener("hashchange", route);
 
-  renderHome(); renderTeam(); renderNews(); renderPubs(); renderStatic(); route();
+  applyButtons(); renderHome(); renderTeam(); renderNews(); renderPubs(); renderStatic(); route();
 })();
