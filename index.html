@@ -143,8 +143,9 @@
         <div class="field"><label for="i-mail">Your email</label><input id="i-mail" type="email" autocomplete="email"></div>
         <div class="field"><label for="i-aff">University or company</label><input id="i-aff" type="text"></div>
         <div class="field"><label for="i-msg">Message</label><textarea id="i-msg" rows="5" placeholder="A few lines about you and your research interests"></textarea></div>
-        <div class="cta"><a class="btn" id="i-open" href="mailto:aurelien.lucchi@unibas.ch">Email Aurelien Lucchi</a><button class="btn ghost" id="i-copy" type="button">Copy message</button></div>
-        <p class="note" id="i-status" role="status">The button opens your email app with this message filled in. Attach the files listed above before sending.</p>
+        <div class="field"><label for="i-files">Attachments (CV, transcripts, ...)</label><input id="i-files" type="file" multiple accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.zip"><p class="note" id="i-flist"></p></div>
+        <div class="cta"><button class="btn" id="i-send" type="button" hidden>Send with attachments</button><a class="btn" id="i-open" href="mailto:aurelien.lucchi@unibas.ch">Email Aurelien Lucchi</a><button class="btn ghost" id="i-copy" type="button">Copy message</button></div>
+        <p class="note" id="i-status" role="status">The button opens your email app with this message filled in. If you attach files, use "Send with attachments"; otherwise attach them in your email app.</p>
       </form>
       <div class="box">
         <h3>OMLS Group</h3>

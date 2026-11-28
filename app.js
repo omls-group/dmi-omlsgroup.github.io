@@ -250,8 +250,31 @@
     const sel = $("#i-type");
     if (!sel.options.length) sel.innerHTML = Object.entries(INQ).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
     if (pendingType && INQ[pendingType]) sel.value = pendingType;
-    pendingType = null; updInq();
+    pendingType = null; updInq(); updFiles();
   }
+  const b64 = buf => { let s = "", u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s).replace(/.{76}/g, "$&\r\n"); };
+  function files() { return Array.from($("#i-files").files || []); }
+  function updFiles() {
+    const f = files(), tot = f.reduce((a, x) => a + x.size, 0);
+    $("#i-flist").textContent = f.length ? `${f.length} file(s), ${(tot / 1048576).toFixed(1)} MB${tot > 20971520 ? " (too large for most email, keep under 20 MB)" : ""}` : "Optional. Your browser cannot attach files to a mailto link, so choose them here and use the attachment button.";
+    $("#i-send").hidden = !f.length; $("#i-open").hidden = false;
+    $("#i-send").textContent = f.length ? "Send with attachments" : "";
+  }
+  $("#i-files").addEventListener("change", updFiles);
+  $("#i-send").onclick = async () => {
+    const f = files(), x = inqText(), st = $("#i-status");
+    try {
+      if (navigator.canShare && navigator.canShare({ files: f })) {
+        await navigator.share({ files: f, title: x.subject, text: `To: ${MAIL}\n\n${x.body}` });
+        st.textContent = "Choose your email app in the share sheet. Add " + MAIL + " as recipient if it is not filled in."; return;
+      }
+    } catch (e) { if (e.name === "AbortError") return; }
+    const bd = "omls" + Date.now(), parts = [];
+    for (const file of f) parts.push(`--${bd}\r\nContent-Type: ${file.type || "application/octet-stream"}; name="${file.name.replace(/"/g, "")}"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename="${file.name.replace(/"/g, "")}"\r\n\r\n${b64(await file.arrayBuffer())}\r\n`);
+    const eml = `X-Unsent: 1\r\nTo: ${MAIL}\r\nSubject: ${x.subject.replace(/[^\x20-\x7e]/g, "")}\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="${bd}"\r\n\r\n--${bd}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(new TextEncoder().encode(x.body).buffer)}\r\n${parts.join("")}--${bd}--\r\n`;
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([eml], { type: "message/rfc822" })); a.download = "message-to-omls.eml"; a.click();
+    st.textContent = "Downloaded message-to-omls.eml. Open it: your email app shows a draft with the attachments. Then press Send.";
+  };
   $("#inquiry").addEventListener("input", updInq);
   $("#inquiry").addEventListener("change", updInq);
   $("#inquiry").addEventListener("submit", e => e.preventDefault());
