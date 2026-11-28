@@ -134,3 +134,8 @@ nav.links a[aria-current="page"]{background:var(--accent);color:var(--on-accent)
 .proj a:hover{border-color:var(--sea)}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem}
 @media(prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+.team-sec{padding-top:28px;margin-top:28px;border-top:2px solid var(--line)}
+.team-sec:first-child{margin-top:0;padding-top:0;border-top:0}
+.team-sec h2{font-size:1.5rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.team-sec .count{font:500 .8rem var(--f-mono);padding:2px 9px;border-radius:999px;background:var(--glow);color:var(--muted)}

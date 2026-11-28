@@ -141,10 +141,15 @@
   function renderTeam() {
     const groups = ["All", "Professor", "Postdocs", "PhD students", "Alumni"];
     $("#team-filter").innerHTML = groups.map(g => chip(g, state.team === g, `data-team="${g}"`)).join("");
-    $("#team-grid").innerHTML = TEAM.map((m, i) => ({ m, i })).filter(({ m }) => state.team === "All" || m.g === state.team).map(({ m, i }) => {
+    const TITLES2 = { "Professor": "Professor", "Postdocs": "Postdoctoral fellows", "PhD students": "PhD students", "Alumni": "Alumni" };
+    const card = (m, i) => {
       const ini = m.n.split(" ").map(s => s[0]).slice(0, 2).join("");
       const a = AV[i % AV.length];
       return `<article class="tcard" style="--a1:${a[0]};--a2:${a[1]}"><div class="who"><div class="avatar" aria-hidden="true">${ini}</div><div><h3>${m.n}</h3><div class="role">${m.r || ROLE[m.g]}</div></div></div>${m.e ? `<a class="mail" href="mailto:${m.e}">${m.e}</a>` : ""}<div class="links-row"><a href="${m.w[1]}" target="_blank" rel="noopener">${m.w[0]} ↗</a></div></article>`;
+    };
+    $("#team-grid").innerHTML = groups.slice(1).filter(g => state.team === "All" || state.team === g).map(g => {
+      const members = TEAM.map((m, i) => ({ m, i })).filter(({ m }) => m.g === g);
+      return members.length ? `<section class="team-sec" aria-label="${TITLES2[g]}"><h2>${TITLES2[g]} <span class="count">${members.length}</span></h2><div class="grid g3">${members.map(({ m, i }) => card(m, i)).join("")}</div></section>` : "";
     }).join("");
   }
   function renderNews() {
