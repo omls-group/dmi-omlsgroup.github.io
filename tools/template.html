@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Source template: tools/build.py turns this into one static page per route. Edit this file, not the generated index.html files. -->
+<base href="../">
+<meta name="robots" content="noindex">
+<title>OMLS Group</title>
+<script>try{var t=localStorage.getItem("omls-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="description" content="OMLS Group (Optimization for Machine Learning Systems), Department of Mathematics and Computer Science, University of Basel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="./" aria-label="OMLS Group home">
+      <img class="uni-logo" src="unibas-logo.svg" alt="University of Basel" width="129" height="42">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-name">OMLS Group</span>
+    </a>
+    <nav class="links" id="nav" aria-label="Main">
+      <a href="./" data-p="home">Home</a>
+      <a href="team/" data-p="team">Team</a>
+      <a href="news/" data-p="news">News</a>
+      <a href="publications/" data-p="publications">Publications</a>
+      <a href="teaching/" data-p="teaching">Teaching</a>
+      <a href="openings/" data-p="openings">Openings</a>
+      <a href="contact/" data-p="contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme" title="Switch theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="page" id="page-home">
+  <div class="hero-banner">
+    <canvas id="landscape" role="img" aria-label="Animation: SGD, SGD with momentum and Adam descending a non-convex loss landscape"></canvas>
+    <div class="wrap hero">
+      <div class="hero-text">
+        <h1>Optimization for <em>Machine Learning Systems</em> group</h1>
+        <p class="lede">Our core research lies at the intersection between optimization and machine learning. We use optimization to understand deep learning models, and we design and analyze new methods for machine learning applications.</p>
+        <div class="cta"><a class="btn" href="publications/">Publications</a><a class="btn ghost" href="openings/">Join the group</a></div>
+      </div>
+    </div>
+    <div class="hero-legend">
+      <span class="legend"><i style="--c:var(--o-sgd)"></i>SGD <i style="--c:var(--o-mom)"></i>SGD + momentum <i style="--c:var(--o-adam)"></i>Adam</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="section">
+      <div class="row-head"><h2>Our research</h2></div>
+      <ol class="rlist" id="home-research"></ol>
+    </div>
+    <div class="section">
+      <div class="row-head"><h2>Recent publications</h2><a class="link-arrow" href="publications/">All publications →</a></div>
+      <div id="home-pubs"></div>
+    </div>
+    <div class="section">
+      <div class="row-head"><h2>Recent news</h2><a class="link-arrow" href="news/">News archive →</a></div>
+      <div class="timeline" id="home-news"></div>
+    </div>
+    <div class="section">
+      <div class="banner">
+        <h3>Interested in working with us?</h3>
+        <a class="btn lime" href="openings/">View openings →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-team" hidden>
+  <div class="wrap">
+    <div class="page-head"><h1>Team</h1></div>
+    <div class="chips" id="team-filter" role="group" aria-label="Filter by role" style="margin-bottom:22px"></div>
+    <div id="team-grid"></div>
+  </div>
+</section>
+
+<section class="page" id="page-news" hidden>
+  <div class="wrap">
+    <div class="page-head"><h1>News</h1></div>
+    <div class="chips" id="news-filter" role="group" aria-label="Filter by year" style="margin-bottom:22px"></div>
+    <div class="timeline cards-tl" id="news-list"></div>
+  </div>
+</section>
+
+<section class="page" id="page-publications" hidden>
+  <div class="wrap">
+    <div class="page-head"><h1>Publications</h1><p>* denotes equal contribution.</p></div>
+    <div class="tools">
+      <input class="search" id="pub-search" type="search" placeholder="Search title, author or venue" aria-label="Search publications">
+      <div class="chips" id="pub-years" role="group" aria-label="Filter by year"></div>
+      <div class="note" id="pub-count" role="status"></div>
+    </div>
+    <div id="pub-list"></div>
+  </div>
+</section>
+
+<section class="page" id="page-member" hidden>
+  <div class="wrap" id="member-body"></div>
+</section>
+
+<section class="page" id="page-teaching" hidden>
+  <div class="wrap">
+    <div class="page-head"><h1>Teaching</h1></div>
+    <h2 class="rows-title first">Courses</h2>
+    <ul class="cards" id="course-grid"></ul>
+    <h2 class="rows-title" id="theses">Master's theses</h2>
+    <div class="theses-intro">
+      <p>To write your Master's thesis with us, send us a few lines about your research interests, your transcript of records and your CV. You can propose your own topic or pick one of the projects below.</p>
+      <div class="cta" data-apply="thesis"></div>
+    </div>
+    <ul class="cards" id="project-grid"></ul>
+  </div>
+</section>
+
+<section class="page" id="page-openings" hidden>
+  <div class="wrap">
+    <div class="page-head"><h1>Openings</h1><p>Several PhD student and postdoc positions are open in optimization and deep learning theory.</p></div>
+    <div class="openings">
+      <div class="op-main">
+        <h2 class="rows-title first">Positions</h2>
+        <ul class="cards two">
+          <li class="card"><h3>PhD students</h3><p>A Master's degree in mathematics, theoretical physics or computer science, with a strong theoretical focus.</p></li>
+          <li class="card"><h3>Postdocs</h3><p>A PhD in mathematics, theoretical physics, computer science or a related field.</p></li>
+        </ul>
+        <h2 class="rows-title">What you could work on</h2>
+        <ul class="plain-list topics">
+          <li>Developing adaptive optimization methods</li>
+          <li>Exploring the loss landscape of deep neural networks</li>
+          <li>Designing new neural network architectures that are more efficient to train and run</li>
+        </ul>
+      </div>
+      <aside class="card apply">
+        <h3>How to apply</h3>
+        <p>Send us a single PDF with:</p>
+        <ol class="plain-list numbered">
+          <li>A short motivation statement (at most 150 words) on your interest and why your background fits</li>
+          <li>Your CV, with a publication list if you have one</li>
+          <li>Scanned transcripts of your bachelor's and master's degrees</li>
+          <li>Contact details of people who can recommend you (no letters needed)</li>
+          <li>Your latest thesis or one of your publications, if you have one</li>
+        </ol>
+        <div class="cta" data-apply="phd"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-contact" hidden>
+  <div class="wrap">
+    <div class="page-head"><h1>Contact</h1></div>
+    <div class="contact">
+      <form class="card contact-form" id="inquiry" novalidate>
+        <h3>Write to us</h3>
+        <div class="field"><label for="i-type">What is this about?</label><select id="i-type"></select></div>
+        <p class="note" id="i-tip"></p>
+        <div class="field-row"><div class="field"><label for="i-name">Your name</label><input id="i-name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="i-mail">Your email</label><input id="i-mail" type="email" autocomplete="email"></div></div>
+        <div class="field"><label for="i-aff">University or company</label><input id="i-aff" type="text"></div>
+        <div class="field"><label for="i-msg">Message</label><textarea id="i-msg" rows="5" placeholder="A few lines about you and your research interests"></textarea></div>
+        <div class="field"><label for="i-files">Attachments (CV, transcripts, ...)</label><input id="i-files" type="file" multiple accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.zip"><p class="note" id="i-flist"></p></div>
+        <div class="cta"><button class="btn" id="i-send" type="button" hidden>Send with attachments</button><a class="btn" id="i-open" href="mailto:aurelien.lucchi@unibas.ch">Send us an email</a><button class="btn ghost" id="i-copy" type="button">Copy message</button></div>
+        <p class="note" id="i-status" role="status">This opens your email app with the message filled in.</p>
+      </form>
+      <div class="contact-side">
+        <div class="card map-card">
+          <iframe class="map" src="https://www.google.com/maps?q=Spiegelgasse+1,+4051+Basel,+Switzerland&amp;z=16&amp;output=embed" title="Map: Spiegelgasse 1, Basel" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-body">
+            <div>
+              <span class="mono">Address</span>
+              <p class="addr"><b>OMLS Group</b><br>Department of Mathematics and Computer Science<br>University of Basel<br>Spiegelgasse 1, 4051 Basel, Switzerland</p>
+            </div>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Spiegelgasse+1%2C+4051+Basel%2C+Switzerland" target="_blank" rel="noopener">Directions ↗</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="mono">Getting here</span>
+          <ul class="travel">
+            <li><b>From Bahnhof SBB</b><span>Tram 8 or 11 to Schifflände · about 9 min</span></li>
+            <li><b>From Badischer Bahnhof</b><span>Tram 6 to Schifflände · about 8 min</span></li>
+            <li><b>From EuroAirport</b><span>Bus 50 to Bahnhof SBB, then tram 8 or 11 to Schifflände · about 26 min. Or bus 50 to Kannenfeldplatz, then bus 36 or 38 to Schifflände · about 20 min</span></li>
+            <li><b>By car</b><span>Park at Storchen or City parking · <a href="http://www.parkleitsystem-basel.ch/status.php" target="_blank" rel="noopener">Free spaces ↗</a></span></li>
+          </ul>
+          <a class="more" href="https://www.efa-bw.de/bvb3/XSLT_TRIP_REQUEST2" target="_blank" rel="noopener">Public transport timetable ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>OMLS Group · Optimization for Machine Learning Systems · University of Basel</span></div></footer>
+<script src="app.js"></script>
+<script src="landscape.js"></script>
+</body>
+</html>
