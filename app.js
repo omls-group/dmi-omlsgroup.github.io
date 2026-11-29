@@ -467,6 +467,14 @@
   ({ home: renderHome, team: renderTeam, news: renderNews, publications: renderPubs, teaching: renderStatic }[PAGE] || (() => {}))();
   if (PAGE === "member") renderMember(document.body.dataset.member);
   if (PAGE === "contact") initInquiry();
+  // Menu button on narrow screens: opens the links in a panel below the header
+  const menuBtn = $("#menu"), nav = $("#nav");
+  const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
+  menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  document.addEventListener("click", e => { if (!e.target.closest("#menu") && (!e.target.closest("#nav") || e.target.closest("#nav a"))) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+  window.addEventListener("pageshow", () => setMenu(false));   // closed again after the browser's Back button
+
   const navPage = PAGE === "member" ? "team" : PAGE;
   $$("#nav a").forEach(a => a.dataset.p === navPage ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 
