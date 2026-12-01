@@ -170,7 +170,6 @@
       ["Stochastic Gradient Langevin Dynamics: SDE Foundations and Sign-Based Improvements", D + "1QttXQ0Y3iqIobus3UZ6Bwis2N7Uhv5as6GUjMkDC67o/edit?usp=sharing", ["Enea Monzio Compagnoni", "Aurelien Lucchi"]],
       ["Sharpness Dynamics in State Space Models", "https://drive.google.com/file/d/1Ex93QdIOhLNPYksYgPFgiXftn5aNg1nr/view?usp=drive_link", ["Foivos Alimisis", "Aurelien Lucchi"]]] },
     { area: "Optimization", c: ["#19a7c4", "#0e9a7f"], list: [
-      ["Memory-Efficient Optimizers for Training LLMs", D + "13nIC3COK2nxPVDOQGCVdSvR99CyEgSvth4_nbCDjYOQ/edit?usp=sharing", ["Rustem Islamov", "Aurelien Lucchi"]],
       ["Benchmarking Muon-type Algorithms for LLM Training", D + "10n9tS1Sttk58CMrpsAJxIN1ksRxTrdUwq9CDRSIPMVw/edit?usp=sharing", ["Rustem Islamov", "Aurelien Lucchi"]],
       ["Optimization Under Generalized Smoothness", D + "1szVWH5ikOrjDzf6CcN-mQ1YrmEHpHYHZHRgncRP0WIA/edit?usp=sharing", ["Foivos Alimisis", "Aurelien Lucchi"]],
       ["Scheduling precision for quantized training", D + "12DqHgxcYnr1wiphwc5DDe6JsMMigy076TkgfgVTNJUw/edit?usp=sharing", ["Jim Zhao", "Aurelien Lucchi"]]] },
