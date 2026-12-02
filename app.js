@@ -177,7 +177,7 @@
       ["Spectral Bias in Classical and Quantum Neural Networks", D + "1DHePsk2cBt4uZnRBhC0_-X0tEeeajiN0hNeGbEvHg_c/edit?usp=sharing", ["Francesco Scala", "Aurelien Lucchi"]],
       ["Spectral de-biasing in hybrid classical-quantum neural networks (industry-partnered)", D + "1TiYVPACexfxn-KdQ1w9xrIu2Hxj9oNpNDyN2xJh-MLI/edit?tab=t.0#heading=h.qe22kypdo1gc", ["Francesco Scala", "Aurelien Lucchi", "Rajiv Krishnakumar (QuantumBasel / QC2)"]]] },
     { area: "Continual Learning", c: ["#1f5fbf", "#2fb7b0"], list: [
-      ["Comparing LoRA with Replay Methods Under the Same Memory Constraint", "https://www.overleaf.com/read/mbxwxdjhnkwb#fb9eb1", []]] }
+      ["Comparing LoRA with Replay Methods Under the Same Memory Constraint", "https://www.overleaf.com/read/mbxwxdjhnkwb#fb9eb1", ["Navish Kumar", "Aurelien Lucchi"]]] }
   ];
 
   /* Research directions on the home page: a short description and the people (names from TEAM). */
