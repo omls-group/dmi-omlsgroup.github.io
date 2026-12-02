@@ -29,7 +29,7 @@ Website: https://omls-group.github.io/dmi-omlsgroup.github.io/
 - [Antonio Lopardo](https://omls-group.github.io/dmi-omlsgroup.github.io/team/antonio-lopardo/): PhD student. Interests: Continual learning for LLMs, Post-training and reasoning, Reinforcement learning, Representation learning
 - [Jan Schmelzer](https://omls-group.github.io/dmi-omlsgroup.github.io/team/jan-schmelzer/): PhD student
 - [Tin Sum Cheng](https://omls-group.github.io/dmi-omlsgroup.github.io/team/tin-sum-cheng/): PhD 2026 · Now postdoc at University of Basel. Interests: Kernel methods, Generalization, Neural collapse, Multimodal foundation models, AI for healthcare
-- [Enea Monzio Compagnoni](https://omls-group.github.io/dmi-omlsgroup.github.io/team/enea-monzio-compagnoni/): PhD 2026 · Research Intern at Google. Interests: Stochastic optimization, SDEs for optimizers, Scaling laws, Distributed learning, Differential privacy
+- [Enea Monzio Compagnoni](https://omls-group.github.io/dmi-omlsgroup.github.io/team/enea-monzio-compagnoni/): PhD 2026 · Now Research Intern at Google. Interests: Stochastic optimization, SDEs for optimizers, Scaling laws, Distributed learning, Differential privacy
 
 ## Publications
 
