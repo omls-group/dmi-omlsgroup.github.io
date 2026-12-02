@@ -173,7 +173,7 @@
       ["Optimization Under Generalized Smoothness", D + "1szVWH5ikOrjDzf6CcN-mQ1YrmEHpHYHZHRgncRP0WIA/edit?usp=sharing", ["Foivos Alimisis", "Aurelien Lucchi"]],
       ["Scheduling precision for quantized training", D + "12DqHgxcYnr1wiphwc5DDe6JsMMigy076TkgfgVTNJUw/edit?usp=sharing", ["Jim Zhao", "Aurelien Lucchi"]]] },
     { area: "Quantum", c: ["#0e9a7f", "#7cc94a"], list: [
-      ["Computational Complexity of Approximated Parameterized Quantum Models", D + "1H_F87UDIvlPOR2vrMwZi1IDM-e_x7SZhBLYlc0zreus/edit?usp=drive_link", ["Sabri Meyer"]],
+      ["Computational Complexity of Approximated Parameterized Quantum Models", D + "1H_F87UDIvlPOR2vrMwZi1IDM-e_x7SZhBLYlc0zreus/edit?usp=drive_link", ["Sabri Meyer", "Aurelien Lucchi"]],
       ["Spectral Bias in Classical and Quantum Neural Networks", D + "1DHePsk2cBt4uZnRBhC0_-X0tEeeajiN0hNeGbEvHg_c/edit?usp=sharing", ["Francesco Scala", "Aurelien Lucchi"]],
       ["Spectral de-biasing in hybrid classical-quantum neural networks (industry-partnered)", D + "1TiYVPACexfxn-KdQ1w9xrIu2Hxj9oNpNDyN2xJh-MLI/edit?tab=t.0#heading=h.qe22kypdo1gc", ["Francesco Scala", "Aurelien Lucchi", "Rajiv Krishnakumar (QuantumBasel / QC2)"]]] },
     { area: "Continual Learning", c: ["#1f5fbf", "#2fb7b0"], list: [
