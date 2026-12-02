@@ -167,7 +167,6 @@
   // Master's thesis projects: [title, link to the proposal, proposers (names from TEAM, or plain text for external people)]
   const PROJECTS = [
     { area: "Deep Learning", c: ["#2563c9", "#19a7c4"], list: [
-      ["Stochastic Gradient Langevin Dynamics: SDE Foundations and Sign-Based Improvements", D + "1QttXQ0Y3iqIobus3UZ6Bwis2N7Uhv5as6GUjMkDC67o/edit?usp=sharing", ["Enea Monzio Compagnoni", "Aurelien Lucchi"]],
       ["Sharpness Dynamics in State Space Models", "https://drive.google.com/file/d/1Ex93QdIOhLNPYksYgPFgiXftn5aNg1nr/view?usp=drive_link", ["Foivos Alimisis", "Aurelien Lucchi"]]] },
     { area: "Optimization", c: ["#19a7c4", "#0e9a7f"], list: [
       ["Benchmarking Muon-type Algorithms for LLM Training", D + "10n9tS1Sttk58CMrpsAJxIN1ksRxTrdUwq9CDRSIPMVw/edit?usp=sharing", ["Rustem Islamov", "Aurelien Lucchi"]],
